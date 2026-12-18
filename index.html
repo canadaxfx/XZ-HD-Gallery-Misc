@@ -575,6 +575,10 @@
             box-shadow: 0 1px 3px rgba(var(--gold-dr), 0.4), 0 1px 2px rgba(0, 0, 0, 0.06);
         }
         .media-tab.active:hover { background: var(--grad-gold-h); }
+        /* Shape 横/竖 row (2026-12-17): narrower, slimmer second row under Photos/Videos */
+        .shape-filter-tabs { max-width: 560px; padding: 3px; }
+        .shape-filter-tabs .media-tab { padding-top: 4px; padding-bottom: 4px; }
+        @media (max-width: 600px) { .shape-filter-tabs .media-tab { flex: 1 1 auto; padding-left: 4px; padding-right: 4px; } }
         .filter-divider { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
         .filter-divider::before, .filter-divider::after { content: ''; flex: 1; height: 1px; background: #e0e8f0; }
         .filter-divider span { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa5b4; white-space: nowrap; }
@@ -2183,6 +2187,12 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
             <button class="media-tab" data-media="photo" onclick="setMediaFilter('photo')">📷 Photos 图片</button>
             <button class="media-tab" data-media="video" onclick="setMediaFilter('video')">🎬 Videos 视频</button>
         </div>
+        <div class="media-filter-tabs shape-filter-tabs hidden" id="shapeFilterTabs">
+          <button class="media-tab active" data-shape="all" onclick="setShapeFilter('all')">All 全部</button>
+          <button class="media-tab" data-shape="landscape" onclick="setShapeFilter('landscape')">▭ 横 Landscape</button>
+          <button class="media-tab" data-shape="portrait" onclick="setShapeFilter('portrait')">▯ 竖 Portrait</button>
+          <button class="media-tab" data-shape="square" onclick="setShapeFilter('square')">◻ 方 Square</button>
+        </div>
 
         <div class="source-filters">
             <div class="source-chip active" data-filter="all"><span class="chip-en">All</span><span class="chip-zh">全部</span></div>
@@ -3109,6 +3119,27 @@ function itemPlatKeys(item) {
   if (!ks.size) ks.add('weibo');
   return ks;
 }
+/* ---------- Shape filter 横/竖 — button row under Photos/Videos. width/height are the DISPLAYED
+   size, written by autosync (back-filled 2026-12-17). Items without them (YouTube, mp3) show only under "All". ---------- */
+let currentShapeFilter = 'all';
+function itemShape(item) {
+  const w = +item.width, h = +item.height;
+  if (!w || !h) return '';
+  return h > w * 1.05 ? 'portrait' : (w > h * 1.05 ? 'landscape' : 'square');
+}
+function matchesShapeFilter(item) { return currentShapeFilter === 'all' || itemShape(item) === currentShapeFilter; }
+// The row appears only once the loaded data carries sizes (the live JSON gets them as autosync publishes).
+function showShapeFilterIfData(items) {
+  const row = document.getElementById('shapeFilterTabs'); if (!row) return;
+  const has = (items || []).some(i => i && i.width);
+  row.classList.toggle('hidden', !has);
+  if (!has) currentShapeFilter = 'all';
+}
+function setShapeFilter(shape) {
+  currentShapeFilter = shape;
+  document.querySelectorAll('.media-tab[data-shape]').forEach(b => b.classList.toggle('active', b.dataset.shape === shape));
+  applyFilter();
+}
 function matchesPlatformFilter(item, sVal) {
   if (!sVal || sVal === 'all') return true;
   const ks = itemPlatKeys(item);
@@ -3741,7 +3772,7 @@ function closeModal() {
             currentMediaFilter = type;
             expandedYears.clear();
             yearPaginationSettings = {};
-            document.querySelectorAll('.media-tab').forEach(btn => {
+            document.querySelectorAll('.media-tab[data-media]').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.media === type);
             });
             applyFilter();
@@ -3877,6 +3908,7 @@ function closeModal() {
                     return matchesPlatformFilter(item, sVal);
                 });
             }
+            filteredPhotos = filteredPhotos.filter(matchesShapeFilter);   // 3b. Shape 横/竖
 
             // 4. Filter by media type
             if (currentMediaFilter === 'video') {
@@ -3990,7 +4022,7 @@ function applyDeepLinkParams() {
     }
     if (media === 'photo' || media === 'video') {
         currentMediaFilter = media;
-        document.querySelectorAll('.media-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.media === media));
+        document.querySelectorAll('.media-tab[data-media]').forEach(btn => btn.classList.toggle('active', btn.dataset.media === media));
     }
     if (q) {
         currentSearchQuery = q.toLowerCase();
@@ -4081,6 +4113,7 @@ async function loadPhotoData() {
                         yearSelect.appendChild(opt);
                     });
                     buildPlatformFilter(photoData);
+                    showShapeFilterIfData(photoData);
                     if (window.cselBuild) window.cselBuild('filterYear');
                 }
 
@@ -4284,6 +4317,7 @@ async function loadPhotoData() {
                 return matchesPlatformFilter(item, _rSVal);
             });
         }
+        yearPhotos = yearPhotos.filter(matchesShapeFilter);   // 2c. Shape 横/竖
 
 // 2. Filter by section category
         if (currentFilter !== 'all') {
