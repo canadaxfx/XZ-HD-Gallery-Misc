@@ -914,7 +914,8 @@
         "size_mb": 10.39,
         "englishTags": [],
         "width": 1280,
-        "height": 720
+        "height": 720,
+        "quality": "720p"
     },
     {
         "id": 1773,
@@ -1261,7 +1262,8 @@
         "size_mb": 6.72,
         "englishTags": [],
         "width": 720,
-        "height": 1280
+        "height": 1280,
+        "quality": "720p"
     },
     {
         "id": 1739,
@@ -1670,7 +1672,8 @@
         "size_mb": 4.12,
         "englishTags": [],
         "width": 720,
-        "height": 1280
+        "height": 1280,
+        "quality": "720p"
     },
     {
         "id": 1780,
