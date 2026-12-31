@@ -2640,41 +2640,6 @@
         "postTime": "2022-09-24 10:05:00"
     },
     {
-        "id": 402,
-        "url": "https://assets.xz-studio-gallery.com/full/20220923_GUCCI_XZ-MISC-1.mp4",
-        "date": "2022-09-23",
-        "month": "September",
-        "year": "2022",
-        "tags": [
-            "GUCCI",
-            "春夏秀预约"
-        ],
-        "groupName": "GUCCI_2022-09-23",
-        "quality": "1080p",
-        "duration": 25,
-        "weibo": "https://weibo.com/detail/4816514496595688",
-        "source": [
-            "GUCCI"
-        ],
-        "platform": [
-            "weibo"
-        ],
-        "datePrecision": "day",
-        "note": "",
-        "description": "",
-        "postText": "快来与@X玖少年团肖战DAYTO 🌹 一起探索经典与摩登之境！\nhttp://t.cn/A6SeMbPM",
-        "size_mb": 7.17,
-        "englishTags": [
-            "gucci",
-            "fashion show",
-            "spring summer",
-            "weibo"
-        ],
-        "width": 1080,
-        "height": 1920,
-        "postTime": "2022-09-22 15:00:05"
-    },
-    {
         "id": 403,
         "url": "https://assets.xz-studio-gallery.com/full/20220923_GUCCI_XZ-MISC-3.jpg",
         "date": "2022-09-23",
@@ -2766,6 +2731,41 @@
         ],
         "width": 1440,
         "height": 2560
+    },
+    {
+        "id": 402,
+        "url": "https://assets.xz-studio-gallery.com/full/20220922_GUCCI_XZ-MISC-1.mp4",
+        "date": "2022-09-22",
+        "month": "September",
+        "year": "2022",
+        "tags": [
+            "GUCCI",
+            "春夏秀预约"
+        ],
+        "groupName": "GUCCI_2022-09-22",
+        "quality": "1080p",
+        "duration": 25,
+        "weibo": "https://weibo.com/detail/4816514496595688",
+        "source": [
+            "GUCCI"
+        ],
+        "platform": [
+            "weibo"
+        ],
+        "datePrecision": "day",
+        "note": "",
+        "description": "",
+        "postText": "快来与@X玖少年团肖战DAYTO 🌹 一起探索经典与摩登之境！\nhttp://t.cn/A6SeMbPM",
+        "size_mb": 7.17,
+        "englishTags": [
+            "gucci",
+            "fashion show",
+            "spring summer",
+            "weibo"
+        ],
+        "width": 1080,
+        "height": 1920,
+        "postTime": "2022-09-22 15:00:05"
     },
     {
         "id": 263,
